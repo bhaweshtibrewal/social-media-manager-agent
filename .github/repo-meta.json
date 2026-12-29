@@ -1,0 +1,27 @@
+{
+  "description": "Social Media Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "social-media",
+    "social-media-marketing",
+    "social-media-management",
+    "content-calendar",
+    "content-planning",
+    "community-replies",
+    "marketing-automation",
+    "social-analytics",
+    "content-strategy",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}
