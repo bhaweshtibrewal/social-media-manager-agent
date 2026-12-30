@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -19,9 +19,28 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Social Media Manager Agent** is a free, open-source AI agent skill. It plans a company's own social channels, briefs every post with sourced facts, reviews drafts, prepares ready rows, drafts replies and reads results; never posts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Social Media Manager Agent** is a free, open-source AI agent skill. It plans a company's own social channels, writes the posts from what you shipped and what customers asked, checks every fact, drafts replies and says which series to stop; it never posts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Three posts from what you did this week</h3>
+
+Paste what you shipped, three customer messages and one decision. It writes three posts and lists every number with its source.
+Once a month it reads your log and says what to stop. A captured run on `examples/results.csv` (invented):
+
+```text
+$ python3 series_check.py results.csv
+platform   series           posts  median  average  verdict
+linkedin   A customer asked     8    10.5     10.8  KEEP (others on linkedin: 4.5)
+linkedin   What we fixed        8     6.5      6.5  KEEP (others on linkedin: 8.5)
+linkedin   One opinion          8       2      9.4  DROP (under 0.5 x the others two months running (8.5). One post of 61 hides it: write more about that subject, not more of this series)
+x          A customer asked     8     4.5      4.5  KEEP (others on x: 2)
+x          What we fixed        8       4      3.8  KEEP (others on x: 3)
+x          Quote card           7       1      0.7  DROP (under 0.5 x the others two months running (4))
+1 post(s) without a result yet, left out
+```
+
+"One opinion" has the second best average on LinkedIn. One post did that. The other seven brought 1 to 3 replies.
 
 <h3>The week in posting order</h3>
 
@@ -55,12 +74,14 @@ When replies turn angry, the first hour is already written down.
 
 <br clear="all">
 
-**What it won't do:** writing the posts (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)) or running a community (use the [Community Manager Agent](https://github.com/bhaweshtibrewal/community-manager-agent)).
+**What it won't do:** turning one article into a version for every platform (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)) or running a community (use the [Community Manager Agent](https://github.com/bhaweshtibrewal/community-manager-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The Social Media Manager agent plans and runs a company's own channels. A person posts.
+It plans, writes and checks a company's own posts. A person posts.
+
+It starts with `references/founder-week.md` (one paste, three drafts) and `series_check.py` (what to stop). Then:
 
 1. **Content calendar.** Series, a weekly plan table and two days of ready rows ahead.
 2. **Post briefs.** One point, sourced facts, audience, call to action and visual.
@@ -84,6 +105,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/social-media-manager-agent
 cd social-media-manager-agent/examples
+python3 ../skills/social-media-manager-agent/scripts/series_check.py results.csv
 python3 ../skills/social-media-manager-agent/scripts/utm_check.py before/ready.csv --sources linkedin,x --medium social
 python3 ../skills/social-media-manager-agent/scripts/utm_check.py after/ready.csv --sources linkedin,x --medium social
 python3 ../skills/social-media-manager-agent/scripts/post_kit.py week.csv --out kit | tail -2 && ls -d kit/*/*
@@ -122,27 +144,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/social-media-manager-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+`.crew/social-media-manager-agent.md`, or detects what it can from your project and asks at most 3 short questions with suggested
 defaults. It finds your channels, tracker and tagging habits, then asks which tracking tags every link must carry. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/social-media-manager-agent/SKILL.md` plus 7 reference files and 2 standard-library scripts that load only when a step needs them.
+1. The skill is one folder: `skills/social-media-manager-agent/SKILL.md` plus 8 reference files and 2 standard-library scripts that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+4. The skill is Markdown plus three standard-library Python scripts (`utm_check.py`, `post_kit.py`, `series_check.py`) that run only when you call them. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Every fact in a post has a source the writer can open.
+- Never invent facts, numbers, quotes or customers. A gap is marked and asked, never filled.
 - One post, one idea.
-- Never post, schedule, like, follow or message from any account. You prepare. A person publishes.
-- Never quote follower counts or impressions from memory. Use what the platform reports, with the date read.
+- Nobody is named or recognisable without their yes.
+- Never post, schedule, like, follow or message from any account.
+- Every image has alt text and every video has captions.
+- On a bad day pause and flag first. Never delete a post or reply without the owner's yes.
 
 </details>
 
@@ -154,7 +176,8 @@ From `SKILL.md`, word for word:
 The skill loads when a request looks like one of these:
 
 - "Plan next week's posts for our LinkedIn page, X and Instagram."
-- "Write a brief for a post about our new feature."
+- "Here is what I shipped this week and three customer messages. Write my posts."
+- "Which of my post series should I stop?"
 - "Review this draft before it goes out."
 - "We launch on Tuesday. What changes on social?"
 - "Draft replies to the comments on yesterday's post."
@@ -220,7 +243,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Social Media Manager Agent?
 
-Social Media Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans a company's own social channels, briefs every post with sourced facts, reviews drafts, prepares ready rows, drafts replies and reads results; never posts.
+Social Media Manager Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans a company's own social channels, writes the posts from what you shipped and what customers asked, checks every fact, drafts replies and says which series to stop; it never posts.
 
 ### Is Social Media Manager Agent a Claude skill?
 

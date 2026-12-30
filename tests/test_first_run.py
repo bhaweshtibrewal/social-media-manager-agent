@@ -9,6 +9,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "social-media-manager-agent" / "scripts"
 CASES = {
+    "series_check.py": lambda tmp: [_write(tmp, "log.csv", "date,platform,series,result\n2027-01-04,x,a,3\n")],
     "post_kit.py": lambda tmp: [_write(tmp, 'week.csv', 'slot_id,date,time,poster,status\n'), '--plan'],
 }
 

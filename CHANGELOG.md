@@ -2,6 +2,13 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- It now writes the posts. New `references/founder-week.md`: a 30-minute week that turns shipped work, customer messages and one decision into three posts, with three full invented drafts and the numbers each one rests on.
+- New `scripts/series_check.py`: reads your own post log and says which series to keep, drop or not judge yet. It uses medians and names a series that one lucky post makes look good.
+- `SKILL.md` is shorter and starts from one paste. The brief, the calendar and the hand-over to a writer are optional. So is setup.
+- The worked example opens with two months of one founder's log.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

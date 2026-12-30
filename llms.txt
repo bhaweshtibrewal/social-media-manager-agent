@@ -1,11 +1,11 @@
 # Social Media Manager Agent
 
-> Social Media Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Free under Apache-2.0.
+> Social Media Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and runs a company's own social channels: the content calendar, posts from what you shipped, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Free under Apache-2.0.
 
 Social Media Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/social-media-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -28,6 +28,7 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [posting-kit.md](https://github.com/bhaweshtibrewal/social-media-manager-agent/blob/main/skills/social-media-manager-agent/references/posting-kit.md): reference the skill loads on demand
 - [utm_check.py](https://github.com/bhaweshtibrewal/social-media-manager-agent/blob/main/skills/social-media-manager-agent/scripts/utm_check.py): standard-library helper script
 - [post_kit.py](https://github.com/bhaweshtibrewal/social-media-manager-agent/blob/main/skills/social-media-manager-agent/scripts/post_kit.py): the weekly posting kit, a folder for each slot, sorted by posting time, standard library only
+- [founder-week.md](https://github.com/bhaweshtibrewal/social-media-manager-agent/blob/main/skills/social-media-manager-agent/references/founder-week.md): reference the skill loads on demand
 
 ## Install
 
