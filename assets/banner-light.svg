@@ -110,27 +110,27 @@
 <line x1="1000.2" y1="265.0" x2="1199.9" y2="266.1" stroke="#9A6A14" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="800.0" y1="244.2" x2="728.1" y2="337.7" stroke="#9A6A14" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="800.0" y1="244.2" x2="1000.2" y2="265.0" stroke="#9A6A14" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="1094.7" cy="341.2" r="20" fill="url(#halo)"/>
+<circle cx="1094.7" cy="341.2" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="1094.7" cy="341.2" r="4.2" fill="#9A6A14"/>
-<circle cx="1094.7" cy="341.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="1199.9" cy="266.1" r="20" fill="url(#halo)"/>
+<circle cx="1094.7" cy="341.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="1199.9" cy="266.1" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="1199.9" cy="266.1" r="4.2" fill="#9A6A14"/>
-<circle cx="1199.9" cy="266.1" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="728.1" cy="337.7" r="20" fill="url(#halo)"/>
+<circle cx="1199.9" cy="266.1" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="728.1" cy="337.7" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="728.1" cy="337.7" r="4.2" fill="#9A6A14"/>
-<circle cx="728.1" cy="337.7" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="926.3" cy="63.5" r="20" fill="url(#halo)"/>
+<circle cx="728.1" cy="337.7" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="926.3" cy="63.5" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="926.3" cy="63.5" r="4.2" fill="#9A6A14"/>
-<circle cx="926.3" cy="63.5" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="1203.7" cy="336.0" r="20" fill="url(#halo)"/>
+<circle cx="926.3" cy="63.5" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="1203.7" cy="336.0" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="1203.7" cy="336.0" r="4.2" fill="#9A6A14"/>
-<circle cx="1203.7" cy="336.0" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="1000.2" cy="265.0" r="20" fill="url(#halo)"/>
+<circle cx="1203.7" cy="336.0" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="1000.2" cy="265.0" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="1000.2" cy="265.0" r="4.2" fill="#9A6A14"/>
-<circle cx="1000.2" cy="265.0" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
-<circle cx="800.0" cy="244.2" r="20" fill="url(#halo)"/>
+<circle cx="1000.2" cy="265.0" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
+<circle cx="800.0" cy="244.2" r="20" fill="#9A6A14" fill-opacity=".14"/>
 <circle cx="800.0" cy="244.2" r="4.2" fill="#9A6A14"/>
-<circle cx="800.0" cy="244.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".45"/>
+<circle cx="800.0" cy="244.2" r="9" fill="none" stroke="#9A6A14" stroke-opacity=".5"/>
 <circle cx="681.9" cy="8.6" r="0.5" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="858.8" cy="375.5" r="1.1" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="754.9" cy="244.2" r="0.6" fill="#7A766E" fill-opacity=".5"/>
@@ -194,9 +194,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="305" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="431" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#9A6A14"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  MARKETING</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  MARKETING</text>
 <text x="53" y="186" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5" fill="#0E0E11">Social Media Manager Agent</text>
 <text x="56" y="230" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">Plan channels, brief posts, review drafts and read results</text>
 <rect x="56.5" y="303.5" width="614" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>
