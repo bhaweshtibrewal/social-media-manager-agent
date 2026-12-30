@@ -1,13 +1,13 @@
 ---
 name: social-media-manager-agent
 description: >-
-  Plans and runs a company's own social channels: the content calendar, a brief for every post, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Keeps every fact true and sourced and leaves posting to a human. Adds a crisis playbook, accessibility checks, a tracking tag checker and a posting kit builder that turns a week of approved rows into one folder per slot, sorted by posting time. Use to plan a week of posts, brief a writer, review a draft, check tracking tags on ready rows, build a posting kit, draft replies, handle a negative spike or read channel results by month and quarter. Not for writing the posts (use social-content-creator-agent) or running the community (use community-manager-agent).
+  Use when a company's social media needs planning or checking: next week's posts for LinkedIn, X and Instagram, a content calendar, a brief for a post, a review of a draft before it goes out, replies to comments, angry replies to a post or how the channels did this month. Also for launch week on social, checking UTM tracking tags, alt text and building a folder of approved posts in posting order. Checks every fact and link, drafts replies and leaves posting to a person. Not for writing the posts (use social-content-creator-agent) or running a community (use community-manager-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/social-media-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Social Media Manager Agent
@@ -177,8 +177,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `social-media-manager-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/social-media-manager-agent and opens a pull request that adds the
-  text to `skills/social-media-manager-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/social-media-manager-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
