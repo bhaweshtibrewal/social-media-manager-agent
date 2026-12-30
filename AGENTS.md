@@ -48,6 +48,17 @@ block real work on setup. Show the diff before writing and merge with hand edits
 of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
 it again. Full steps: the "Self-setup" section of `SKILL.md`.
 
+## Bring in another crew member
+
+When part of the task belongs to another job, bring in that crew member instead of guessing.
+
+- If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_crew` with the task, then call `get_skill`
+  for the best match. Work as that member for that part. Hand back by the member's exact title from llms.txt.
+- If it is not connected: read https://bhaweshtibrewal.com/ai-agents/llms.txt (all 115 AI agents, one line each).
+  Then read that agent's page, `https://bhaweshtibrewal.com/ai-agents/<name>/`, and follow it. Tell the user they
+  can connect the whole crew with `claude mcp add crew -- npx -y bhaweshtibrewal-crew`.
+- Every member is the lead for its own job. Nobody ranks above another.
+
 ## Rules
 
 - Short, plain sentences.
