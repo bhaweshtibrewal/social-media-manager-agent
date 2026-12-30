@@ -1,7 +1,7 @@
 {
   "name": "social-media-manager-agent",
   "description": "Use when a company's social media needs planning or checking: next week's posts for LinkedIn, X and Instagram, a content calendar, a brief for a post, a review of a draft before it goes out, replies to comments, angry replies to a post or how the channels did this month. Also for launch week on social, checking UTM tracking tags, alt text and building a folder of approved posts in posting order. Checks every fact and link, drafts replies and leaves posting to a person. Not for writing the posts (use social-content-creator-agent) or running a community (use community-manager-agent).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
