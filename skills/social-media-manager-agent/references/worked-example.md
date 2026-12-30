@@ -35,7 +35,7 @@ Fixed to `utm_source=x` before the row goes to the poster.
 
 Visibility first: LinkedIn impressions up from 18,000 to 21,000. X impressions down from 9,000 to 6,500.
 Needle movers: the "How it works" series drove 410 of LinkedIn's 700 visits.
-Why X fell (80 visits): two planned posts were skipped in week 3 (planned 12, posted 10), about 30 visits at the
+Why X fell (80 visits): two planned posts were skipped in week 3 (planned 16, posted 14), about 30 visits at the
 usual 15 a post. The thread format we dropped had brought about 45 visits a month. Together about 75 of the 80.
 Keep: How it works. Stop: nothing. Try: bring back one thread a week on X.
 
