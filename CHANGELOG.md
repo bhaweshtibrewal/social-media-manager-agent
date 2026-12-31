@@ -2,6 +2,10 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- The link check reports a tracking tag that is cut short by a space. Thanks to 4onv, pull request 1.
+
 ## v0.6.2
 
 - The page has a new title: "Social Media Manager: a posting plan that learns from your own posts". What it runs in stands in the first line under it.
