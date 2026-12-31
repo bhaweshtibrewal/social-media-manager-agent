@@ -53,10 +53,18 @@ def check_rows(rows, column="link", require=("utm_source", "utm_medium", "utm_ca
     for i, r in enumerate(rows, start=2):
         r = {(k or "").strip().lower(): (v or "") for k, v in r.items()}
         rid = r.get("post_id") or r.get("id") or f"row {i}"
-        links = URL.findall(r.get(column.lower(), ""))
+        cell = r.get(column.lower(), "").strip()
+        links = URL.findall(cell)
         if not links:
             out.append(f"{rid}: no link in column {column!r}")
             continue
+        # Only a single leading link can be mistaken for a whole link cell.
+        if len(links) == 1 and cell.startswith(links[0]):
+            link = links[0]
+            tail = cell[len(link):]
+            tag = re.search(r"[?&](utm_\w+)=[^&#]*$", link)
+            if tail and tail[0].isspace() and tag and not link.endswith((".", ",", ";", ")")):
+                out.append(f"{rid}: possible space in {tag[1]}. Use %20 or + for a space | {link}")
         for link in links:
             n += 1
             for p in check_link(link.rstrip(".,);"), require, sources, medium):
