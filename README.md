@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Social Media Manager Agent: Plan channels, brief posts, review drafts and read results. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Social Media Manager Agent: Know what to post next and what to stop, from the posts you already made. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Social Media Manager Agent: AI agent skill
 
-<h3>The social media manager that catches the mistake before you post it.</h3>
+<h3>Know what to post next and what to stop, from the posts you already made.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of utm_check.py: three tracking tag problems named by post, then none after the fixes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of post_memory.py: the next three posts with the reason for each, three subjects that rest and a customer who still waits for an answer." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,33 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>You told this story already</h3>
+
+<img align="right" src="assets/row-1.svg" alt="You told this story already: a captured run" width="470">
+
+A draft that repeats an earlier first line is named with the date and the platform.
+
+<br clear="all">
+
+<h3>What to stop</h3>
+
+<img align="right" src="assets/row-2.svg" alt="What to stop: quoted from the worked example" width="470">
+
+Once a month it reads your log. One lucky post does not save a series that nobody answers.
+
+<br clear="all">
+
+<h3>Links checked before they go out</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Links checked before they go out: a captured run" width="470">
+
+Every tracking tag is checked against the names you agreed on.
+
+<br clear="all">
+
 <h3>The week in posting order</h3>
 
-<img align="right" src="assets/row-1.svg" alt="The week in posting order: a captured run" width="470">
+<img align="right" src="assets/row-4.svg" alt="The week in posting order: a captured run" width="470">
 
 Each approved post gets a folder named by day, time and poster. Anything not approved is left out by name.
 
@@ -33,29 +57,13 @@ Each approved post gets a folder named by day, time and poster. Anything not app
 
 <h3>No image without alt text</h3>
 
-<img align="right" src="assets/row-2.svg" alt="No image without alt text: a captured run" width="470">
+<img align="right" src="assets/row-5.svg" alt="No image without alt text: a captured run" width="470">
 
 A carousel with a missing description is stopped before it reaches the person who posts.
 
 <br clear="all">
 
-<h3>Why the numbers moved</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Why the numbers moved: quoted from the worked example" width="470">
-
-The monthly read explains a fall in numbers and says what to try next.
-
-<br clear="all">
-
-<h3>A plan for a bad day</h3>
-
-<img align="right" src="assets/row-4.svg" alt="A plan for a bad day: quoted from the worked example" width="470">
-
-When replies turn angry, the first hour is already written down.
-
-<br clear="all">
-
-**What it won't do:** turning one article into a version for every platform (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)) or running a community (use the [Community Manager Agent](https://github.com/bhaweshtibrewal/community-manager-agent)).
+**What it won't do:** turning one article or brief into a version for every platform (use the [Social Content Creator Agent](https://github.com/bhaweshtibrewal/social-content-creator-agent)) or running a community (use the [Community Manager Agent](https://github.com/bhaweshtibrewal/community-manager-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -134,9 +142,9 @@ wrapped. To repeat them:
 git clone https://github.com/bhaweshtibrewal/social-media-manager-agent
 cd social-media-manager-agent/examples
 python3 ../skills/social-media-manager-agent/scripts/post_memory.py posts.csv --open open.csv --today 2027-03-01
-python3 ../skills/social-media-manager-agent/scripts/series_check.py results.csv
-python3 ../skills/social-media-manager-agent/scripts/utm_check.py before/ready.csv --sources linkedin,x --medium social
-python3 ../skills/social-media-manager-agent/scripts/utm_check.py after/ready.csv --sources linkedin,x --medium social
+python3 ../skills/social-media-manager-agent/scripts/post_memory.py posts.csv --drafts drafts.txt --today 2027-03-01 | grep -A1 'draft 2'
+python3 ../skills/social-media-manager-agent/scripts/utm_check.py before/ready.csv | cut -d'|' -f1
+python3 ../skills/social-media-manager-agent/scripts/utm_check.py after/ready.csv
 python3 ../skills/social-media-manager-agent/scripts/post_kit.py week.csv --out kit | tail -2 && ls -d kit/*/*
 python3 ../skills/social-media-manager-agent/scripts/post_kit.py carousel/week.csv --plan | grep PROBLEM
 ```
