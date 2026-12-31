@@ -12,7 +12,8 @@ link, first_comment.
 Only rows whose status is "approved" go into the kit. Every other row is listed as skipped.
 Output: <out>/<date>-<Day>/<HHMM>-<poster>-<slot_id>/ holding <platform>.txt per platform, the images renamed
 "<slot_id> 1 of N.<ext>" so the sequence reads clearly on a phone, and post.txt with the time, link, first comment and alt text.
-Exit 1 if an approved row has no text, a missing image or a count of alt lines that does not match its images.
+Exit 1 if an approved row has no text, a missing image, a count of alt lines that does not match its images or the slot of another row.
+A slot folder that exists is moved to <out>/replaced-<time>/, never deleted.
 Standard library only. It never posts anything.
 """
 import argparse
@@ -31,7 +32,7 @@ def safe(s):
 
 
 def load(path):
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     if rows:
         missing = [c for c in REQUIRED if c not in rows[0]]
@@ -74,6 +75,10 @@ def plan(rows, base):
                       "images": images, "alts": alts, "link": (row.get("link") or "").strip(),
                       "first_comment": (row.get("first_comment") or "").strip()})
     ready.sort(key=lambda r: (r["when"], r["sid"]))
+    seen = {}
+    for item in ready:  # two rows with one folder name: the second would push the first out
+        seen.setdefault(str(folder(item)).lower(), []).append(item["sid"])
+    problems += [f"{sids[0]}: {len(sids)} approved rows with the same slot_id, time and poster" for sids in seen.values() if len(sids) > 1]
     return ready, skipped, problems
 
 
@@ -83,11 +88,14 @@ def folder(item):
 
 
 def build(ready, out):
-    made = []
+    made, stamp = [], f"{dt.datetime.now():%Y%m%d-%H%M%S}"
     for item in ready:
         d = out / folder(item)
-        if d.exists():
-            shutil.rmtree(d)
+        if d.exists():  # never deleted: an earlier kit may hold notes or changed pictures
+            old = out / f"replaced-{stamp}" / folder(item)
+            old.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(d), str(old))
+            print(f"  moved the earlier {folder(item)} to {old.parent.parent.name}/")
         d.mkdir(parents=True)
         for platform, text in sorted(item["texts"].items()):
             (d / f"{safe(platform)}.txt").write_text(text + "\n", encoding="utf-8")
@@ -122,6 +130,9 @@ def main(argv=None):
     for p in problems:
         print(f"PROBLEM {p}")
     if problems:
+        return 1
+    if not ready:
+        print("nothing to build: no row with the status approved")
         return 1
     if not a.plan:
         made = build(ready, pathlib.Path(a.out))

@@ -1,0 +1,49 @@
+date,platform,series,subject,first_line,result
+2027-01-04,linkedin,What we fixed,reminders,A client got our reminder at 6:10 in the morning.,6
+2027-01-04,x,What we fixed,reminders,A client got our reminder at 6:10 in the morning.,3
+2027-01-06,linkedin,A customer asked,prices,"""What do you charge for a big dog?""",9
+2027-01-06,x,A customer asked,prices,"""What do you charge for a big dog?""",4
+2027-01-08,linkedin,One opinion,tools,You do not need an app for this.,2
+2027-01-09,x,Quote card,quotes,"""Be kind to dogs.""",1
+2027-01-11,linkedin,What we fixed,invoices,Invoice 14 came twice for one groomer.,4
+2027-01-11,x,What we fixed,invoices,Invoice 14 came twice for one groomer.,4
+2027-01-13,linkedin,A customer asked,no-shows,"""Can I charge people who don't show up?""",12
+2027-01-13,x,A customer asked,no-shows,"""Can I charge people who don't show up?""",5
+2027-01-15,linkedin,One opinion,growth,Small shops should stay small.,1
+2027-01-16,x,Quote card,quotes,"""Work hard, groom harder.""",0
+2027-01-18,linkedin,What we fixed,calendar,"Two dogs, one table, 10 o'clock.",7
+2027-01-18,x,What we fixed,calendar,"Two dogs, one table, 10 o'clock.",2
+2027-01-20,linkedin,A customer asked,reviews,"""How do I ask for a review without begging?""",8
+2027-01-20,x,A customer asked,reviews,"""How do I ask for a review without begging?""",3
+2027-01-22,linkedin,One opinion,tools,Most software for groomers is too big.,3
+2027-01-23,x,Quote card,quotes,"""Every dog has a day.""",1
+2027-01-25,linkedin,What we fixed,reminders,Our reminder forgot the name of the dog.,5
+2027-01-25,x,What we fixed,reminders,Our reminder forgot the name of the dog.,5
+2027-01-27,linkedin,A customer asked,no-shows,"""What do I write to someone who missed twice?""",11
+2027-01-27,x,A customer asked,no-shows,"""What do I write to someone who missed twice?""",4
+2027-01-29,linkedin,One opinion,growth,A second table is not growth.,2
+2027-01-30,x,Quote card,quotes,"""Love what you do.""",1
+2027-02-01,linkedin,What we fixed,photos,A photo of a poodle took 40 seconds to load.,8
+2027-02-01,x,What we fixed,photos,A photo of a poodle took 40 seconds to load.,4
+2027-02-03,linkedin,A customer asked,prices,"""How do I tell clients the price went up?""",10
+2027-02-03,x,A customer asked,prices,"""How do I tell clients the price went up?""",6
+2027-02-05,linkedin,One opinion,deposits,I would take a deposit from every new client.,61
+2027-02-06,x,Quote card,quotes,"""Happy dogs, happy life.""",1
+2027-02-08,linkedin,What we fixed,invoices,The tax line was off by one cent.,6
+2027-02-08,x,What we fixed,invoices,The tax line was off by one cent.,3
+2027-02-10,linkedin,A customer asked,no-shows,"""Do reminders really stop missed visits?""",14
+2027-02-10,x,A customer asked,no-shows,"""Do reminders really stop missed visits?""",4
+2027-02-12,linkedin,One opinion,tools,Paper is fine until it is not.,2
+2027-02-13,x,Quote card,quotes,"""Start small.""",0
+2027-02-15,linkedin,What we fixed,calendar,Mondays were missing for shops that close on Mondays.,9
+2027-02-15,x,What we fixed,calendar,Mondays were missing for shops that close on Mondays.,5
+2027-02-17,linkedin,A customer asked,reviews,"""Someone left one star and was never here.""",9
+2027-02-17,x,A customer asked,reviews,"""Someone left one star and was never here.""",5
+2027-02-19,linkedin,One opinion,growth,Being full is not a plan.,3
+2027-02-20,x,Quote card,quotes,"""Trust the process.""",1
+2027-02-22,linkedin,What we fixed,export,A groomer copied 60 bookings by hand.,7
+2027-02-22,x,What we fixed,export,A groomer copied 60 bookings by hand.,4
+2027-02-24,linkedin,A customer asked,prices,"""Should prices be on the website?""",13
+2027-02-24,x,A customer asked,prices,"""Should prices be on the website?""",5
+2027-02-26,linkedin,One opinion,tools,Free software costs you Sundays.,1
+2027-02-27,x,Quote card,quotes,"""Dogs first.""",

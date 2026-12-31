@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.6.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -26,6 +26,33 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 <h3>Three posts from what you did this week</h3>
 
 Paste what you shipped, three customer messages and one decision. It writes three posts and lists every number with its source.
+
+<h3>In week six it still knows what you said</h3>
+
+It reads your log and what you have not used yet and picks the next three. A captured run on `examples/posts.csv` (invented):
+
+```text
+$ python3 post_memory.py posts.csv --open open.csv --today 2027-03-01
+NEXT 3
+  1. question: deposits (3 people asked, earned 8.7 x your usual post (1 post))
+     "How much deposit can I ask without losing people?"
+     last on 2027-02-05: "I would take a deposit from every new client.". Come from another side.
+  2. decision: sundays (new subject)
+     "I switched off support on Sundays and wrote it on the site"
+  3. fix: waiting list (new subject)
+     "A cancelled slot is offered to the next dog on the list by itself"
+WAIT  export: said 7 days ago (earned 1.0 x your usual post (2 posts))
+WAIT  no-shows: said 19 days ago (earned 1.4 x your usual post (6 posts))
+WAIT  reminders: said 35 days ago (earned 0.8 x your usual post (4 posts))
+ANSWER THEM IN PERSON  "Do I need a paper that says I can cut near the eyes?" waits since 21 days
+Read: 48 posts, 1 without a result.
+```
+
+It also names a draft that repeats an earlier first line, in any language. It does not see the same idea in other words. The limits
+are rules of thumb.
+
+<h3>What to stop</h3>
+
 Once a month it reads your log and says what to stop. A captured run on `examples/results.csv` (invented):
 
 ```text
@@ -81,7 +108,8 @@ When replies turn angry, the first hour is already written down.
 
 It plans, writes and checks a company's own posts. A person posts.
 
-It starts with `references/founder-week.md` (one paste, three drafts) and `series_check.py` (what to stop). Then:
+It starts with `references/founder-week.md` (one paste, three drafts), `post_memory.py` (what comes next, what was said) and
+`series_check.py` (what to stop). Then:
 
 1. **Content calendar.** Series, a weekly plan table and two days of ready rows ahead.
 2. **Post briefs.** One point, sourced facts, audience, call to action and visual.
@@ -105,6 +133,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/social-media-manager-agent
 cd social-media-manager-agent/examples
+python3 ../skills/social-media-manager-agent/scripts/post_memory.py posts.csv --open open.csv --today 2027-03-01
 python3 ../skills/social-media-manager-agent/scripts/series_check.py results.csv
 python3 ../skills/social-media-manager-agent/scripts/utm_check.py before/ready.csv --sources linkedin,x --medium social
 python3 ../skills/social-media-manager-agent/scripts/utm_check.py after/ready.csv --sources linkedin,x --medium social
@@ -150,17 +179,16 @@ variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/social-media-manager-agent/SKILL.md` plus 8 reference files and 2 standard-library scripts that load only when a step needs them.
+1. The skill is one folder: `skills/social-media-manager-agent/SKILL.md` plus 8 reference files and 4 standard-library scripts that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus three standard-library Python scripts (`utm_check.py`, `post_kit.py`, `series_check.py`) that run only when you call them. No account.
+4. The skill is Markdown plus four standard-library Python scripts (`post_memory.py`, `series_check.py`, `utm_check.py`, `post_kit.py`) that run only when you call them. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
 - Never invent facts, numbers, quotes or customers. A gap is marked and asked, never filled.
-- One post, one idea.
 - Nobody is named or recognisable without their yes.
 - Never post, schedule, like, follow or message from any account.
 - Every image has alt text and every video has captions.

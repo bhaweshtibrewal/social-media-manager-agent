@@ -22,6 +22,46 @@ we fixed" (6.5). The median says 2. The 61 replies were about deposits. So:
 - "Quote card" on X stops. It took her 20 minutes each and brought 5 replies in seven posts.
 - Both free slots go to "A customer asked", the best median on both platforms.
 
+# The next three posts
+
+The same founder on 1 March. `examples/posts.csv` is her log with subjects and first lines, `examples/open.csv` the seven things she has
+not used yet.
+
+```text
+$ python3 post_memory.py posts.csv --open open.csv --today 2027-03-01
+NEXT 3
+  1. question: deposits (3 people asked, earned 8.7 x your usual post (1 post))
+     "How much deposit can I ask without losing people?"
+     last on 2027-02-05: "I would take a deposit from every new client.". Come from another side.
+  2. decision: sundays (new subject)
+     "I switched off support on Sundays and wrote it on the site"
+  3. fix: waiting list (new subject)
+     "A cancelled slot is offered to the next dog on the list by itself"
+WAIT  export: said 7 days ago (earned 1.0 x your usual post (2 posts))
+WAIT  no-shows: said 19 days ago (earned 1.4 x your usual post (6 posts))
+WAIT  reminders: said 35 days ago (earned 0.8 x your usual post (4 posts))
+ANSWER THEM IN PERSON  "Do I need a paper that says I can cut near the eyes?" waits since 21 days
+Read: 48 posts, 1 without a result.
+```
+
+By eye she would have written about no-shows again, it is always on her mind. It ran 19 days ago. Deposits were asked for by three
+people and the one post about them earned 61 replies where her usual LinkedIn post earns 7. The insurance question is no post
+for her, but a customer has waited 21 days for a sentence.
+
+She writes three drafts and checks them:
+
+```text
+$ python3 post_memory.py posts.csv --drafts drafts.txt --today 2027-03-01
+  draft 1: ""How much deposit can I ask for without losing people?""  no earlier first line is close
+  draft 2: "A client got our reminder at 6:30 in the morning."
+     REPEATS 2027-01-04 (linkedin): "A client got our reminder at 6:10 in the morning."
+  draft 3: "I switched off support on Sundays."  no earlier first line is close
+Compared 3 draft(s) with 32 first lines. Same idea in other words is not seen: read the subjects.
+Read: 48 posts, 1 without a result.
+```
+
+Draft 2 is the story she tells best and has told already. It goes.
+
 # A small team's week and monthly read
 
 Invented company, invented numbers. Company A makes a budgeting app. Channels: LinkedIn page and X. One person posts.

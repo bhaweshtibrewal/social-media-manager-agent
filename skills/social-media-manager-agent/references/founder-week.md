@@ -23,6 +23,31 @@ this page are rules of thumb.
 Nothing shipped? Take a decision. No customer messages? Take the question you were asked most on calls. Four weeks with no
 customer messages at all is not a social media problem: talk to five people first.
 
+## The two files that remember
+
+Anybody can write three posts. In week six the hard part is what you have not said yet. Two files hold it, next to each other.
+
+`posts.csv`, one row for each post that went out: `date,platform,series,subject,first_line,result`. The subject is one or two words
+you use again, for example "deposits". The result is one number, the same for every row, a week later.
+
+`open.csv`, everything not used yet: `date,kind,subject,text,asked`. The kind is fix, question, decision or number. When a second
+person asks the same thing, raise `asked`, do not add a row.
+
+`python3 S/post_memory.py posts.csv --open open.csv` picks three. The rules are rules of thumb:
+
+| Rule | Why |
+|---|---|
+| Points: how the subject did before, against your usual post on that platform, times how many people asked | Two customers and a good past beat a hunch |
+| One of each kind first | A week of three fixes reads like a changelog |
+| A subject rests 56 days | You are tired of it long before they are, but not in the same month |
+| Unless it earned twice your usual: then 14 days and another side | One strong post is a question your readers want more of |
+| A customer question over 14 days old and not picked | They asked a person. Answer them, whether or not it becomes a post |
+
+`--drafts drafts.txt` compares first lines with everything you posted and says when three posts in a row start the same way. It
+works on letters, so in any language. It does not see the same idea in other words.
+
+**Starting today:** paste your last ten posts with date and replies. The agent writes both files and shows them before saving.
+
 ## From raw material to a post
 
 | Raw material | Becomes | It works only with | Leave out |
@@ -94,10 +119,10 @@ Cost paid: the largest customer. What would change her mind: five asking for the
 
 ## Once a month: ten minutes with your own log
 
-One row for each post: `date,platform,series,result`. Pick one result and keep it: replies from people you want to reach, profile
+The same `posts.csv`. Pick one result and keep it: replies from people you want to reach, profile
 visits or sign-ups. Not views.
 
-`python3 S/series_check.py log.csv`
+`python3 S/series_check.py posts.csv`
 
 It uses the median, because one lucky post makes a weak series look strong. It says keep, too few to judge, lucky or drop.
 

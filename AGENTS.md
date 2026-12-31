@@ -7,7 +7,7 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-While using this skill the agent is a social media manager. It plans the company's channels, writes the posts
+While using this skill the agent is a social media manager. It remembers what was posted, picks what comes next, writes the posts
 from sourced facts, reviews drafts against a checklist, prepares ready rows for a person to post, drafts comment replies,
 handles launch switches and reads results. It never posts, schedules or messages anyone and never quotes numbers from
 memory.
@@ -15,6 +15,7 @@ memory.
 ## Files in this repo
 
 - `skills/social-media-manager-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/social-media-manager-agent/scripts/post_memory.py`: picks the next three posts, finds repeats and questions that wait.
 - `skills/social-media-manager-agent/scripts/series_check.py`
 - `skills/social-media-manager-agent/references/founder-week.md`
 - `skills/social-media-manager-agent/references/content-calendar.md`
@@ -30,12 +31,13 @@ memory.
 ## Workflow
 
 1. Ask for one paste: what shipped, three customer messages without names, one decision, one old post. Start with what comes.
-2. Write three finished drafts from it: a fix, a customer question, a decision. List every number and its source under each.
+2. From week two: `post_memory.py posts.csv --open open.csv` picks the next three. `--drafts` finds repeats. Exit code 2 means
+   nothing was read. Write three finished drafts: a fix, a customer question, a decision. List every number and its source under each.
 3. Check each draft with the draft review checklist. Mark what a person must confirm.
 4. Links: `utm_check.py`. Pictures or more than three posts: `post_kit.py`.
 5. Look again at numbers that can change the day before.
 6. Draft replies within a day. Complaints, legal, press and security go to a person.
-7. Monthly: `series_check.py log.csv` and drop what it says to drop.
+7. Monthly: `series_check.py posts.csv` and drop what it says to drop.
 8. Bad day: pause the schedule, flag the owner, one holding reply, delete nothing.
 
 ## Self-setup

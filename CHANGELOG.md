@@ -2,6 +2,16 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.0
+
+- New: `scripts/post_memory.py`. It reads your posts and your unused material, picks the next three, names the subjects that rest and the
+  customer questions that wait. It also finds a draft that repeats an earlier first line.
+- Fixed: `post_kit.py` said "2 slot folders written" when two approved rows had the same slot, time and poster. The first post was
+  lost. It stops now and names the slot.
+- Fixed: `post_kit.py` deleted a slot folder that was there from an earlier run. It moves it to a dated folder now.
+- Fixed: `utm_check.py` said "0 problems" for a file without rows. It says that nothing was checked and exits with 2.
+- `SKILL.md`: the calendar and the brief for a team are references only.
+
 ## v0.5.0
 
 - It now writes the posts. New `references/founder-week.md`: a 30-minute week that turns shipped work, customer messages and one decision into three posts, with three full invented drafts and the numbers each one rests on.

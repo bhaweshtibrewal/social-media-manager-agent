@@ -115,8 +115,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     require = [t.strip() for t in a.require.split(",") if t.strip()]
     sources = {s.strip().lower() for s in a.sources.split(",") if s.strip()} or None
-    with open(a.csv, newline="", encoding="utf-8") as f:
+    with open(a.csv, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
+    if not rows:
+        print("nothing checked: the file has no rows")
+        return 2
     probs, n = check_rows(rows, a.column, require, sources, a.medium.lower() or None)
     for p in probs:
         print(p)
