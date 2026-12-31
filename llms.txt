@@ -1,6 +1,6 @@
 # Social Media Manager Agent
 
-> Social Media Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and runs a company's own social channels: the content calendar, posts from what you shipped, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Free under Apache-2.0.
+> Social Media Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know what to post next and what to stop, from the posts you already made. Remembers every post: which subjects earned replies, which rest and which customer questions still wait. Checks every fact and link, drafts replies and leaves posting to a person. Free under Apache-2.0.
 
 Social Media Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/social-media-manager-agent. Apache-2.0. See NOTICE.
