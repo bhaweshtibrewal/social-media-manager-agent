@@ -17,6 +17,7 @@ import unicodedata
 import urllib.parse
 
 URL = re.compile(r"https?://[^\s<>\"']+")
+TAG = re.compile(r"[?&](utm_\w+)=")
 
 
 def clean(text):
@@ -61,9 +62,9 @@ def check_rows(rows, column="link", require=("utm_source", "utm_medium", "utm_ca
         # Only a single leading link can be mistaken for a whole link cell.
         if len(links) == 1 and cell.startswith(links[0]):
             link = links[0]
-            tail = cell[len(link):]
-            tag = re.search(r"[?&](utm_\w+)=[^&#]*$", link)
-            if tail and tail[0].isspace() and tag and not link.endswith((".", ",", ";", ")")):
+            tail = (cell[len(link):].splitlines() or [""])[0]  # a caption on the next line is not part of the link
+            tag = TAG.search(link, max(link.rfind("&"), link.rfind("#"), 0))  # the last value, the one a space can cut
+            if tail.strip() and tail[0].isspace() and tag and not link.endswith((".", ",", ";", ")")):
                 out.append(f"{rid}: possible space in {tag[1]}. Use %20 or + for a space | {link}")
         for link in links:
             n += 1

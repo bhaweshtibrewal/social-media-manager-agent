@@ -61,3 +61,27 @@ def test_a_broken_address_does_not_stop_the_check():
     said = out.getvalue()
     assert code == 1 and "A: not a valid address" in said and "B: missing utm_source" in said and "3 rows, 3 links, 4 problems" in said, said
     assert "\x1b" not in said and "‮" not in said, repr(said)
+
+
+def test_a_caption_on_a_new_line_is_not_a_cut_tag():
+    for gap in ("\n", "\r\n", " \n", "\n\n", "\u2028"):
+        assert uc.check_rows([{"link": GOOD + gap + "Our new guide is out."}]) == ([], 1), repr(gap)
+    # the space on the line of the link itself is still found
+    problems, _ = uc.check_rows([{"link": GOOD + " launch\nOur new guide is out."}])
+    assert len(problems) == 1 and "possible space in utm_campaign" in problems[0]
+
+
+def test_the_tag_that_was_cut_is_the_last_one():
+    for link, tag in ((GOOD, "utm_campaign"), ("https://a.example/?utm_source=x", "utm_source"), ("https://a.example/#top?utm_term=x", "utm_term"),
+                      ("https://a.example/?utm_source=x&page=2", None), ("https://a.example/?utm_source=x#top", None)):
+        said = [p for p in uc.check_rows([{"link": link + " more"}], require=())[0] if "possible space" in p]
+        assert [f"in {tag}." in p for p in said] == ([True] if tag else []), (link, said)
+
+
+def test_a_huge_cell_is_quick():
+    import time
+    for piece in ("?utm_a=", "?utm_", "&utm_a=", "?utm_a"):
+        cell = "https://a.example/" + piece * (126_000 // len(piece)) + "& more"
+        start = time.process_time()
+        uc.check_rows([{"link": cell}], require=())
+        assert time.process_time() - start < 2, piece
