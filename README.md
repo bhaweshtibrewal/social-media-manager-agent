@@ -23,52 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Three posts from what you did this week</h3>
-
-Paste what you shipped, three customer messages and one decision. It writes three posts and lists every number with its source.
-
-<h3>In week six it still knows what you said</h3>
-
-It reads your log and what you have not used yet and picks the next three. A captured run on `examples/posts.csv` (invented):
-
-```text
-$ python3 post_memory.py posts.csv --open open.csv --today 2027-03-01
-NEXT 3
-  1. question: deposits (3 people asked, earned 8.7 x your usual post (1 post))
-     "How much deposit can I ask without losing people?"
-     last on 2027-02-05: "I would take a deposit from every new client.". Come from another side.
-  2. decision: sundays (new subject)
-     "I switched off support on Sundays and wrote it on the site"
-  3. fix: waiting list (new subject)
-     "A cancelled slot is offered to the next dog on the list by itself"
-WAIT  export: said 7 days ago (earned 1.0 x your usual post (2 posts))
-WAIT  no-shows: said 19 days ago (earned 1.4 x your usual post (6 posts))
-WAIT  reminders: said 35 days ago (earned 0.8 x your usual post (4 posts))
-ANSWER THEM IN PERSON  "Do I need a paper that says I can cut near the eyes?" waits since 21 days
-Read: 48 posts, 1 without a result.
-```
-
-It also names a draft that repeats an earlier first line, in any language. It does not see the same idea in other words. The limits
-are rules of thumb.
-
-<h3>What to stop</h3>
-
-Once a month it reads your log and says what to stop. A captured run on `examples/results.csv` (invented):
-
-```text
-$ python3 series_check.py results.csv
-platform   series           posts  median  average  verdict
-linkedin   A customer asked     8    10.5     10.8  KEEP (others on linkedin: 4.5)
-linkedin   What we fixed        8     6.5      6.5  KEEP (others on linkedin: 8.5)
-linkedin   One opinion          8       2      9.4  DROP (under 0.5 x the others two months running (8.5). One post of 61 hides it: write more about that subject, not more of this series)
-x          A customer asked     8     4.5      4.5  KEEP (others on x: 2)
-x          What we fixed        8       4      3.8  KEEP (others on x: 3)
-x          Quote card           7       1      0.7  DROP (under 0.5 x the others two months running (4))
-1 post(s) without a result yet, left out
-```
-
-"One opinion" has the second best average on LinkedIn. One post did that. The other seven brought 1 to 3 replies.
-
 <h3>The week in posting order</h3>
 
 <img align="right" src="assets/row-1.svg" alt="The week in posting order: a captured run" width="470">
@@ -121,6 +75,52 @@ It starts with `references/founder-week.md` (one paste, three drafts), `post_mem
 6. **Crisis playbook.** Pause, flag, one holding reply and no deletion without the owner.
 7. **Monthly read.** Quarter first, then month on month per platform, with a numeric why for every fall.
 8. **Posting kit.** `post_kit.py` turns a week of approved rows into one folder per slot, sorted by posting time, with the copy per platform, numbered images and alt text.
+
+<h3>Three posts from what you did this week</h3>
+
+Paste what you shipped, three customer messages and one decision. It writes three posts and lists every number with its source.
+
+<h3>In week six it still knows what you said</h3>
+
+It reads your log and what you have not used yet and picks the next three. A captured run on `examples/posts.csv` (invented):
+
+```text
+$ python3 post_memory.py posts.csv --open open.csv --today 2027-03-01
+NEXT 3
+  1. question: deposits (3 people asked, earned 8.7 x your usual post (1 post))
+     "How much deposit can I ask without losing people?"
+     last on 2027-02-05: "I would take a deposit from every new client.". Come from another side.
+  2. decision: sundays (new subject)
+     "I switched off support on Sundays and wrote it on the site"
+  3. fix: waiting list (new subject)
+     "A cancelled slot is offered to the next dog on the list by itself"
+WAIT  export: said 7 days ago (earned 1.0 x your usual post (2 posts))
+WAIT  no-shows: said 19 days ago (earned 1.4 x your usual post (6 posts))
+WAIT  reminders: said 35 days ago (earned 0.8 x your usual post (4 posts))
+ANSWER THEM IN PERSON  "Do I need a paper that says I can cut near the eyes?" waits since 21 days
+Read: 48 posts, 1 without a result.
+```
+
+It also names a draft that repeats an earlier first line, in any language. It does not see the same idea in other words. The limits
+are rules of thumb.
+
+<h3>What to stop</h3>
+
+Once a month it reads your log and says what to stop. A captured run on `examples/results.csv` (invented):
+
+```text
+$ python3 series_check.py results.csv
+platform   series           posts  median  average  verdict
+linkedin   A customer asked     8    10.5     10.8  KEEP (others on linkedin: 4.5)
+linkedin   What we fixed        8     6.5      6.5  KEEP (others on linkedin: 8.5)
+linkedin   One opinion          8       2      9.4  DROP (under 0.5 x the others two months running (8.5). One post of 61 hides it: write more about that subject, not more of this series)
+x          A customer asked     8     4.5      4.5  KEEP (others on x: 2)
+x          What we fixed        8       4      3.8  KEEP (others on x: 3)
+x          Quote card           7       1      0.7  DROP (under 0.5 x the others two months running (4))
+1 post(s) without a result yet, left out
+```
+
+"One opinion" has the second best average on LinkedIn. One post did that. The other seven brought 1 to 3 replies.
 
 </details>
 
