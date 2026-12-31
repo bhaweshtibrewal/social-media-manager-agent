@@ -2,6 +2,13 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.1
+
+- Fixed: the column `images` could name any file on the disk, and `post_kit.py` copied it into the kit that people post from. Only pictures, videos and PDFs in the folder of the CSV or below it are taken now. If others fill in your week file, look through kits that an older version built. Pictures in a folder beside the CSV have to move below it.
+- Fixed: a column `text_post` was lost without a word, because the kit writes its own `post.txt`. So was one of two columns that give the same file name. Both are a PROBLEM now and nothing is built.
+- Fixed: one broken address stopped `utm_check.py` with a crash and the other rows were not checked. It is reported as "not a valid address" now.
+- Fixed: text from the week file and from links could carry codes that change your terminal. They are left out now.
+
 ## v0.6.0
 
 - New: `scripts/post_memory.py`. It reads your posts and your unused material, picks the next three, names the subjects that rest and the

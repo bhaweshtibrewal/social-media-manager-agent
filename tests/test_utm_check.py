@@ -28,3 +28,19 @@ def test_rows_with_no_link_and_two_links():
     assert n == 2
     assert probs[0] == "P1: no link in column 'link'"
     assert any(p.startswith("P2: missing utm_source") for p in probs)
+
+
+# Found by an independent review on 2026-12-31.
+def test_a_broken_address_does_not_stop_the_check():
+    import contextlib
+    import io
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        f = pathlib.Path(d, "r.csv")
+        f.write_text(f"id,link\nA,https://[x?utm_source=a\nB,https://a.b/\x1b[2J‮x\nC,{GOOD}\n", encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = uc.main([str(f)])
+    said = out.getvalue()
+    assert code == 1 and "A: not a valid address" in said and "B: missing utm_source" in said and "3 rows, 3 links, 4 problems" in said, said
+    assert "\x1b" not in said and "‮" not in said, repr(said)

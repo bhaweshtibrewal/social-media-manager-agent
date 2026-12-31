@@ -13,13 +13,22 @@ import argparse
 import csv
 import re
 import sys
+import unicodedata
 import urllib.parse
 
 URL = re.compile(r"https?://[^\s<>\"']+")
 
 
+def clean(text):
+    """Text from the file on the screen: no control codes and no invisible characters."""
+    return "".join(c for c in str(text) if unicodedata.category(c) not in ("Cc", "Cf", "Cs"))
+
+
 def check_link(url, require, sources=None, medium=None):
-    q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query, keep_blank_values=True)
+    try:
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query, keep_blank_values=True)
+    except ValueError:
+        return ["not a valid address"]
     problems = []
     for tag in require:
         vals = q.get(tag, [])
@@ -122,7 +131,7 @@ def main(argv=None):
         return 2
     probs, n = check_rows(rows, a.column, require, sources, a.medium.lower() or None)
     for p in probs:
-        print(p)
+        print(clean(p))
     print(f"{len(rows)} rows, {n} links, {len(probs)} problems")
     return 1 if probs else 0
 

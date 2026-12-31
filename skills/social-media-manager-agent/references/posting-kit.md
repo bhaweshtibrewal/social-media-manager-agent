@@ -20,7 +20,7 @@ A CSV exported from the team's tracker with these columns:
 | `poster` | who posts it (the company page, a named leader) |
 | `status` | only `approved` rows go into the kit |
 | `text_<platform>` | one column per platform: `text_linkedin`, `text_x`, `text_instagram` and so on |
-| `images` | image paths relative to the CSV, separated by `;` |
+| `images` | image paths relative to the CSV, separated by `;`. Pictures, videos and PDFs in the folder of the CSV or below it, nothing else |
 | `alt` | one alt line per image, in the same order, separated by `;` |
 | `link`, `first_comment` | optional |
 

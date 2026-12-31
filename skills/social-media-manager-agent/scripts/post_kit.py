@@ -6,13 +6,13 @@
 
 The CSV needs these columns: slot_id, date (YYYY-MM-DD), time (HH:MM), poster, status.
 Each column named text_<platform> (for example text_linkedin, text_x) holds that platform's final copy.
-Optional columns: images (paths separated by ";", relative to the CSV), alt (one line per image, separated by ";"),
+Optional columns: images (paths separated by ";", relative to the CSV. Only pictures, videos and PDFs that lie in the folder of the CSV or below it), alt (one line per image, separated by ";"),
 link, first_comment.
 
 Only rows whose status is "approved" go into the kit. Every other row is listed as skipped.
 Output: <out>/<date>-<Day>/<HHMM>-<poster>-<slot_id>/ holding <platform>.txt per platform, the images renamed
 "<slot_id> 1 of N.<ext>" so the sequence reads clearly on a phone, and post.txt with the time, link, first comment and alt text.
-Exit 1 if an approved row has no text, a missing image, a count of alt lines that does not match its images or the slot of another row.
+Exit 1 if an approved row has no text, a missing image, an image from outside that folder, two texts for one file name, a count of alt lines that does not match its images or the slot of another row.
 A slot folder that exists is moved to <out>/replaced-<time>/, never deleted.
 Standard library only. It never posts anything.
 """
@@ -23,12 +23,19 @@ import pathlib
 import re
 import shutil
 import sys
+import unicodedata
 
 REQUIRED = ("slot_id", "date", "time", "poster", "status")
+PICTURES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".heic", ".heif", ".bmp", ".tif", ".tiff", ".svg", ".mp4", ".mov", ".m4v", ".webm", ".pdf"}
 
 
 def safe(s):
     return re.sub(r"[^A-Za-z0-9._-]+", "-", s.strip()).strip("-") or "x"
+
+
+def clean(text):
+    """Text from the file on the screen: no control codes and no invisible characters."""
+    return "".join(c for c in str(text) if unicodedata.category(c) not in ("Cc", "Cf", "Cs"))
 
 
 def load(path):
@@ -64,9 +71,16 @@ def plan(rows, base):
                 texts[col[5:]] = val.strip()
         if not texts:
             problems.append(f"{sid}: no platform text")
+        names = [safe(p).lower() for p in texts]
+        for name in sorted({n for n in names if n == "post" or names.count(n) > 1}):
+            problems.append(f"{sid}: column text_{name}: " + ("post.txt is the kit's own file, name the platform" if name == "post" else "two columns would write the same file"))
         images = [base / p for p in split(row.get("images"))]
         for p in images:
-            if not p.is_file():
+            if not p.resolve().is_relative_to(base.resolve()):  # a week file that others fill in must not fetch any file of this machine
+                problems.append(f"{sid}: image lies outside the folder of the CSV: {p.name}")
+            elif p.suffix.lower() not in PICTURES or p.resolve().suffix.lower() not in PICTURES:
+                problems.append(f"{sid}: not a picture, video or PDF: {p.name}")
+            elif not p.is_file():
                 problems.append(f"{sid}: image not found: {p.name}")
         alts = split(row.get("alt"))
         if images and len(alts) != len(images):
@@ -124,11 +138,11 @@ def main(argv=None):
     src = pathlib.Path(a.csv)
     ready, skipped, problems = plan(load(src), src.parent)
     for item in ready:
-        print(f"{item['when']:%a %Y-%m-%d %H:%M}  {item['sid']}  {item['poster']}  {', '.join(sorted(item['texts']))}")
+        print(clean(f"{item['when']:%a %Y-%m-%d %H:%M}  {item['sid']}  {item['poster']}  {', '.join(sorted(item['texts']))}"))
     for s in skipped:
-        print(f"SKIPPED {s}")
+        print(clean(f"SKIPPED {s}"))
     for p in problems:
-        print(f"PROBLEM {p}")
+        print(clean(f"PROBLEM {p}"))
     if problems:
         return 1
     if not ready:

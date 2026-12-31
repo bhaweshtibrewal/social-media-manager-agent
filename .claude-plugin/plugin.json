@@ -1,7 +1,7 @@
 {
   "name": "social-media-manager-agent",
   "description": "Use when a founder or small company needs social media planned, written or checked: next week's posts for LinkedIn, X and Instagram from what shipped and what customers asked, what to post about next without repeating yourself, a content calendar, a review of a draft before it goes out, replies to comments, angry replies to a post, which post series to drop or how the channels did this month. Remembers every post: which subjects earned replies, which rest and which customer questions still wait. Also for launch week on social, checking UTM tracking tags and alt text. Checks every fact and link, drafts replies and leaves posting to a person. Not for turning one article or brief into a version for every platform (use social-content-creator-agent) or running a community (use community-manager-agent).",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
