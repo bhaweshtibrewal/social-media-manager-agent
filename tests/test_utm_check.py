@@ -13,6 +13,23 @@ def test_good_link_passes():
     assert uc.check_link(GOOD, REQ, {"linkedin", "x"}, "social") == []
 
 
+def test_raw_space_cuts_a_tag_in_a_link_cell():
+    link = GOOD.replace("weekly-tips", "new year")
+    problems, count = uc.check_rows([{"id": "A", "Link": "  " + link + "  "}])
+    assert count == 1 and len(problems) == 1
+    assert problems[0].startswith("A: ") and "space" in problems[0] and "utm_campaign" in problems[0]
+
+
+def test_encoded_spaces_prose_and_multiple_links_stay_quiet():
+    rows = [{"link": "  " + GOOD + "  "},
+            {"link": GOOD.replace("weekly-tips", "new%20year")},
+            {"link": GOOD.replace("weekly-tips", "new+year")},
+            {"link": f"See {GOOD} for details."},
+            {"link": f"{GOOD}. Read more here."},
+            {"link": f"{GOOD} and {GOOD}"}]
+    assert uc.check_rows(rows) == ([], 7)
+
+
 def test_missing_and_case_and_allowlist():
     p = uc.check_link("https://www.example.com/?utm_source=LinkedIn&utm_medium=social", REQ, {"linkedin"}, "social")
     joined = " ".join(p)
