@@ -2,6 +2,12 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.6.2
+
+- The page has a new title: "Social Media Manager: a posting plan that learns from your own posts". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.6.1
 
 - Fixed: the column `images` could name any file on the disk, and `post_kit.py` copied it into the kit that people post from. Only pictures, videos and PDFs in the folder of the CSV or below it are taken now. If others fill in your week file, look through kits that an older version built. Pictures in a folder beside the CSV have to move below it.
