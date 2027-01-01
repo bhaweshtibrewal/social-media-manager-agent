@@ -2,11 +2,13 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
-## Unreleased
+## v0.7.0
 
 - The link check reports a tracking tag that is cut short by a space. Thanks to 4onv, pull request 1.
 - Fixed: a caption on a new line after the link is no longer reported as a space in the tag.
 - Fixed: `utm_check.py` took seconds on a very long cell. It is quick now.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
+- The checks on GitHub also run on Python 3.9, the Python that comes with a Mac.
 
 ## v0.6.2
 
