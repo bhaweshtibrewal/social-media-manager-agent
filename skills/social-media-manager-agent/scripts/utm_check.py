@@ -16,7 +16,7 @@ import sys
 import unicodedata
 import urllib.parse
 
-URL = re.compile(r"https?://[^\s<>\"']+")
+URL = re.compile(r"https?://(?:(?![,;|]+https?://)[^\s<>\"'])+")  # a new link after , ; or | is a link of its own
 TAG = re.compile(r"[?&](utm_\w+)=")
 
 

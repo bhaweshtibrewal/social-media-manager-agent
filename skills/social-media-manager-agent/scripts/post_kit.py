@@ -65,6 +65,8 @@ def plan(rows, base):
         except ValueError:
             problems.append(f"{sid}: bad date or time")
             continue
+        if any((c or "").strip() for c in row.get(None) or []):  # a comma without quotes: the rest of the text would be lost
+            problems.append(f'{sid}: more cells than columns, put "quotes" around a text with a comma')
         texts = {}
         for col, val in row.items():
             if col and col.startswith("text_") and (val or "").strip():
@@ -83,7 +85,7 @@ def plan(rows, base):
             elif not p.is_file():
                 problems.append(f"{sid}: image not found: {p.name}")
         alts = split(row.get("alt"))
-        if images and len(alts) != len(images):
+        if len(alts) != len(images):
             problems.append(f"{sid}: {len(images)} images but {len(alts)} alt lines")
         ready.append({"when": when, "sid": sid, "poster": row["poster"].strip(), "texts": texts,
                       "images": images, "alts": alts, "link": (row.get("link") or "").strip(),

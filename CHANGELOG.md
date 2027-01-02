@@ -2,6 +2,14 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.7.2
+
+- `utm_check.py` now checks a second link that follows the first with only a `;`, a comma or a `|` between them. Before, it was read as part of the last tag and an untagged link passed.
+- `post_kit.py` stops when a text was cut at a comma because the cell has no quotes. Before, the kit held half of the post.
+- `post_kit.py` stops when a row has alt text and no picture, as its notes say. Before, the post went into the kit without the picture.
+- `post_memory.py` and `series_check.py` no longer read a result of 1,234 without quotes as 1. The row is named.
+- `series_check.py` reads the same `posts.csv` as `post_memory.py`, also when a spreadsheet saved it with semicolons or tabs.
+
 ## v0.7.1
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

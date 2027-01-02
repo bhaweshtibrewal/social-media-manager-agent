@@ -27,6 +27,7 @@ from pathlib import Path
 
 KINDS = {"fix": "fix", "feature": "fix", "question": "question", "decision": "decision", "mistake": "decision", "number": "number"}
 WAIT, REST, STRONG, OLD = 56, 14, 2.0, 21
+EXTRA, CUT = "+", 'more cells than columns, put "quotes" around a text or number with a comma'
 
 
 class Stop(Exception):
@@ -57,7 +58,7 @@ def table(path, need):
         raise Stop(f"{Path(path).name} has no column {', '.join(missing)}")
     if len(rows) == 1:
         raise Stop(f"{Path(path).name} has a header and no rows")
-    return [dict({h: "" for h in head}, **dict(zip(head, (c.strip() for c in r)))) for r in rows[1:]]
+    return [dict({h: "" for h in head}, **dict(zip(head, (c.strip() for c in r))), **{EXTRA: "".join(r[len(head):]).strip()}) for r in rows[1:]]
 
 
 def number(text):
@@ -80,7 +81,7 @@ def load_posts(path):
     posts, bad = [], []
     for n, r in enumerate(table(path, ("date", "platform", "subject", "first_line", "result")), 2):
         d, res = day(r["date"]), number(r["result"]) if r["result"] else None
-        why = "date is not like 2027-01-04" if not d else "no subject" if not r["subject"] else "result is not a number" if r["result"] and res is None else ""
+        why = CUT if r[EXTRA] else "date is not like 2027-01-04" if not d else "no subject" if not r["subject"] else "result is not a number" if r["result"] and res is None else ""
         if why:
             bad.append(f"posts row {n}: {why}")
             continue
@@ -108,7 +109,7 @@ def pick(posts, open_rows, today, count):
     bad, ready, wait = [], [], []
     for n, r in enumerate(open_rows, 2):
         d, kind, asked = day(r["date"]), KINDS.get(flat(r["kind"])), number(r["asked"]) if r.get("asked") else 1
-        why = "date is not like 2027-01-04" if not d else f'kind "{r["kind"]}" is not fix, question, decision or number' if not kind else "no subject" if not r["subject"] else "asked is not a number" if asked is None else ""
+        why = CUT if r[EXTRA] else "date is not like 2027-01-04" if not d else f'kind "{r["kind"]}" is not fix, question, decision or number' if not kind else "no subject" if not r["subject"] else "asked is not a number" if asked is None else ""
         if why:
             bad.append(f"open row {n}: {why}")
             continue

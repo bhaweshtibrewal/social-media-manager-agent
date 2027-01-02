@@ -14,6 +14,7 @@ The limits are rules of thumb. Reads one file, writes nothing. Exit 0, 1 when a 
 import argparse
 import csv
 import datetime as dt
+import io
 import statistics
 import sys
 
@@ -37,8 +38,12 @@ def number(text):
 
 def read_log(path):
     try:
-        with open(path, encoding="utf-8-sig", newline="") as fh:
-            reader = csv.DictReader(fh)
+        with open(path, "rb") as fh:
+            data = fh.read()
+        text = data.decode("utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+        with io.StringIO(text, newline="") as fh:
+            first = text.lstrip("\r\n").partition("\n")[0]
+            reader = csv.DictReader(fh, delimiter=max(",;\t", key=first.count))  # the same files as post_memory.py
             names = {(n or "").strip().lower(): n for n in reader.fieldnames or []}
             missing = [n for n in ("date", "platform", "series", "result") if n not in names]
             if missing:
@@ -46,6 +51,8 @@ def read_log(path):
             rows, open_rows = [], 0
             for i, raw in enumerate(reader, 2):
                 date, platform, series, result = ((raw[names[n]] or "").strip() for n in ("date", "platform", "series", "result"))
+                if any((c or "").strip() for c in raw.get(None) or []):
+                    raise BadLog(f'line {i}: more cells than columns, put "quotes" around a text or number with a comma')
                 if not (date or platform or series or result):
                     continue
                 if not (date and platform and series):
