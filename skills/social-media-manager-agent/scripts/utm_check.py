@@ -116,7 +116,7 @@ def _with_crew_profile(argv):
         subs = (sub,) if isinstance(sub, str) else tuple(sub or ())
         if key not in keys or (subs and not any(x in rest for x in subs)) or "-h" in rest or "--help" in rest:
             continue
-        if any(x == flag or x.startswith(flag + "=") for x in rest):
+        if any(len(x) > 2 and flag.startswith(x.split("=")[0]) for x in rest):
             continue
         rest += [flag, keys[key]]
     return rest

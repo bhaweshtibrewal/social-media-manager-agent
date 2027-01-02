@@ -2,6 +2,10 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.7.3
+
+- Fixed: a saved answer from `.crew/` won over an option that you typed in its short form. Typing the start of an option now counts the same as typing it in full.
+
 ## v0.7.2
 
 - `utm_check.py` now checks a second link that follows the first with only a `;`, a comma or a `|` between them. Before, it was read as part of the last tag and an untagged link passed.
