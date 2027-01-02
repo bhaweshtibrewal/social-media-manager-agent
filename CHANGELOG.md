@@ -2,6 +2,10 @@
 
 All notable changes to Social Media Manager Agent are listed here. Versions follow semantic versioning.
 
+## v0.7.1
+
+- The public text no longer names specific AI tools: it says any AI assistant or agent.
+
 ## v0.7.0
 
 - The link check reports a tracking tag that is cut short by a space. Thanks to 4onv, pull request 1.

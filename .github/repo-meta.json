@@ -1,5 +1,5 @@
 {
-  "description": "Social Media Manager Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and runs a company's own social channels: the content calendar, posts from what you shipped, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Apache-2.0.",
+  "description": "Social Media Manager Agent: a free, open-source AI agent skill for any AI assistant or agent. It plans and runs a company's own social channels: the content calendar, posts from what you shipped, review of drafts against a checklist, launch and campaign switches, comment replies and weekly and monthly reads. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/",
   "topics": [
     "social-media",
@@ -12,16 +12,13 @@
     "social-analytics",
     "content-strategy",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
